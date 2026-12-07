@@ -33,6 +33,7 @@
 #include <android-base/logging.h>
 #include <android-base/properties.h>
 #include <android-base/scopeguard.h>
+#include <android-base/stringprintf.h>
 #include <android-base/strings.h>
 #include <cutils/android_get_control_file.h>
 #include <cutils/sockets.h>
@@ -100,7 +101,7 @@ static Result<std::string> ComputeContextFromExecutable(const std::string& servi
         free(new_con);
     }
     if (rc == 0 && computed_context == mycon.get()) {
-        std::string error = StringPrintf(
+        std::string error = android::base::StringPrintf(
                 "File %s (labeled \"%s\") has incorrect label or no domain transition from %s to "
                 "another SELinux domain defined. Have you configured your "
                 "service correctly? https://source.android.com/security/selinux/"
